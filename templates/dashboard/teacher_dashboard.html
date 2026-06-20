@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <h2 class="mb-4">Teacher Dashboard</h2>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow p-3">
+                <h5>Today's Classes</h5>
+                <h2>4</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow p-3">
+                <h5>Attendance Sessions</h5>
+                <h2>12</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow p-3">
+                <h5>Students</h5>
+                <h2>180</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow p-4">
+
+        <h4>Attendance Trend</h4>
+
+        <canvas id="teacherChart"></canvas>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const teacherChart = document.getElementById('teacherChart');
+
+new Chart(teacherChart, {
+    type: 'line',
+    data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri'],
+        datasets: [{
+            label: 'Attendance',
+            data: [85,88,90,87,92]
+        }]
+    }
+});
+</script>
+
+{% endblock %}

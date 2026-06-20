@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <h2 class="mb-4">Admin Dashboard</h2>
+
+    <div class="row">
+
+        <div class="col-md-3 mb-4">
+            <div class="card shadow p-3">
+                <h5>Total Students</h5>
+                <h2>250</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card shadow p-3">
+                <h5>Total Teachers</h5>
+                <h2>15</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card shadow p-3">
+                <h5>Total Subjects</h5>
+                <h2>20</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card shadow p-3">
+                <h5>Attendance Rate</h5>
+                <h2>88%</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow p-4 mt-3">
+
+        <h4>System Overview</h4>
+
+        <canvas id="adminChart"></canvas>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById('adminChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['CSE','ISE','ECE','MECH'],
+        datasets: [{
+            label: 'Attendance %',
+            data: [92,85,80,75]
+        }]
+    }
+});
+</script>
+
+{% endblock %}

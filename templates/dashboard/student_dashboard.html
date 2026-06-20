@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <h2 class="mb-4">Student Dashboard</h2>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow p-3">
+                <h5>Attendance Percentage</h5>
+                <h2>87%</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow p-3">
+                <h5>Present Days</h5>
+                <h2>78</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow p-3">
+                <h5>Absent Days</h5>
+                <h2>12</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow p-4">
+
+        <h4>Subject Wise Attendance</h4>
+
+        <canvas id="studentChart"></canvas>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const studentChart = document.getElementById('studentChart');
+
+new Chart(studentChart, {
+    type: 'pie',
+    data: {
+        labels: [
+            'Python',
+            'DBMS',
+            'OS',
+            'CN'
+        ],
+        datasets: [{
+            data: [90,85,80,88]
+        }]
+    }
+});
+</script>
+
+{% endblock %}
